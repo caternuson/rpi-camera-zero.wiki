@@ -6,7 +6,7 @@ Access point and client mode are both running as services so we should use syste
 
 For detailed information look at [(1)](https://raspberrypi.stackexchange.com/a/78788/79866). Here only in short. Execute these commands:
 
-```console
+```
 # disable debian networking and dhcpcd
 rpi ~$ sudo -Es
 rpi ~# systemctl mask networking.service dhcpcd.service
@@ -21,7 +21,7 @@ rpi ~# ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
 # Setup wpa_supplicant as wifi client with wlan0
 
 Setup wpa_supplicant with this file and your settings and enable it.
-```console
+```
 rpi ~# cat >/etc/wpa_supplicant/wpa_supplicant-wlan0.conf <<EOF
 country=DE
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -41,7 +41,7 @@ rpi ~# systemctl enable wpa_supplicant@wlan0.service
 # Setup wpa_supplicant as access point with ap0
 
 Create this configuration file:
-```console
+```
 rpi ~# cat > /etc/wpa_supplicant/wpa_supplicant-ap0.conf <<EOF
 country=DE
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -63,7 +63,7 @@ rpi ~# chmod 600 /etc/wpa_supplicant/wpa_supplicant-ap0.conf
 # Configure interfaces
 
 Create these two configuration files:
-```console
+```
 rpi ~# cat > /etc/systemd/network/08-wlan0.network <<EOF
 [Match]
 Name=wlan0
@@ -86,7 +86,7 @@ EOF
 
 **ap0** is a virtual interface and it must be created and deleted with start/stop of the service. It is also required to modify dependencies. This cannot be done with a drop in file, so we have to modify the full service. In addition this service conflicts with the client connection service with **wlan0**. We set a dependency Conflicts= so we do not have to care about stopping the other service. Do it with:
 
-```consle
+```
 rpi ~# systemctl disable wpa_supplicant@ap0.service
 rpi ~# systemctl edit --full wpa_supplicant@ap0.service
 ```
@@ -114,7 +114,7 @@ Alias=multi-user.target.wants/wpa_supplicant@%i.service
 
 Now you can determine in which mode the RasPi should start after bootup. Just enable that service and disable the other one. If I want to start with client connection:
 
-```console
+```
 rpi ~$ sudo systemctl enable wpa_supplicant@wlan0.service
 rpi ~$ sudo systemctl disable wpa_supplicant@ap0.service
 ```
@@ -123,7 +123,7 @@ Reboot.
 
 You should then be able to switch the service with:
 
-```console
+```
 rpi ~$ sudo systemctl start wpa_supplicant@ap0.service
 rpi ~$ sudo systemctl start wpa_supplicant@wlan0.service
 ```
