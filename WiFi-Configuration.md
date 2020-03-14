@@ -2,7 +2,7 @@ Taken from [here](https://raspberrypi.stackexchange.com/questions/93311/switch-b
 
 Access point and client mode are both running as services so we should use systemd-networkd to switch off one service and switch on the other. With its options we are able to do it without rebooting. For reference I use Raspbian Stretch Lite 2019-04-08 full upgraded with sudo apt update && sudo apt full-upgrade && sudo reboot done at 2019-04-14.
 
-## Setup systemd-networkd
+# Setup systemd-networkd
 
 For detailed information look at [(1)](https://raspberrypi.stackexchange.com/a/78788/79866). Here only in short. Execute these commands:
 
