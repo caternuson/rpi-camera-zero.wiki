@@ -2,20 +2,18 @@ Taken from [here](https://raspberrypi.stackexchange.com/questions/93311/switch-b
 
 Access point and client mode are both running as services so we should use systemd-networkd to switch off one service and switch on the other. With its options we are able to do it without rebooting. For reference I use Raspbian Stretch Lite 2019-04-08 full upgraded with sudo apt update && sudo apt full-upgrade && sudo reboot done at 2019-04-14.
 
-# Setup systemd-networkd
+## Setup systemd-networkd
 
-For detailed information look at (1). Here only in short. Execute these commands:
+For detailed information look at [(1)](https://raspberrypi.stackexchange.com/a/78788/79866). Here only in short. Execute these commands:
 
-## disable debian networking and dhcpcd
 ```console
+# disable debian networking and dhcpcd
 rpi ~$ sudo -Es
 rpi ~# systemctl mask networking.service dhcpcd.service
 rpi ~# sudo mv /etc/network/interfaces /etc/network/interfaces~
 rpi ~# sed -i '1i resolvconf=NO' /etc/resolvconf.conf
-```
 
 # enable systemd-networkd
-```console
 rpi ~# systemctl enable systemd-networkd.service systemd-resolved.service
 rpi ~# ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
 ```
@@ -86,7 +84,7 @@ EOF
 
 # Modify service for access point to use ap0
 
-ap0 is a virtual interface and it must be created and deleted with start/stop of the service. It is also required to modify dependencies. This cannot be done with a drop in file, so we have to modify the full service. In addition this service conflicts with the client connection service with wlan0. We set a dependency Conflicts= so we do not have to care about stopping the other service. Do it with:
+**ap0** is a virtual interface and it must be created and deleted with start/stop of the service. It is also required to modify dependencies. This cannot be done with a drop in file, so we have to modify the full service. In addition this service conflicts with the client connection service with **wlan0**. We set a dependency Conflicts= so we do not have to care about stopping the other service. Do it with:
 
 ```consle
 rpi ~# systemctl disable wpa_supplicant@ap0.service
