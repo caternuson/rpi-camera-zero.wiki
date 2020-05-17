@@ -10,7 +10,7 @@ For detailed information look at [(1)](https://raspberrypi.stackexchange.com/a/7
 # disable debian networking and dhcpcd
 rpi ~$ sudo -Es
 rpi ~# systemctl mask networking.service dhcpcd.service
-rpi ~# sudo mv /etc/network/interfaces /etc/network/interfaces~
+rpi ~# mv /etc/network/interfaces /etc/network/interfaces~
 rpi ~# sed -i '1i resolvconf=NO' /etc/resolvconf.conf
 
 # enable systemd-networkd
@@ -23,7 +23,7 @@ rpi ~# ln -sf /run/systemd/resolve/resolv.conf /etc/resolv.conf
 Setup wpa_supplicant with this file and your settings and enable it.
 ```
 rpi ~# cat >/etc/wpa_supplicant/wpa_supplicant-wlan0.conf <<EOF
-country=DE
+country=US
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 
@@ -43,7 +43,7 @@ rpi ~# systemctl enable wpa_supplicant@wlan0.service
 Create this configuration file:
 ```
 rpi ~# cat > /etc/wpa_supplicant/wpa_supplicant-ap0.conf <<EOF
-country=DE
+country=US
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 
