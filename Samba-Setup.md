@@ -6,4 +6,26 @@ sudo apt-get install samba samba-common-bin
 ```
 
 ## Config
-File: **/etc/samba/smb.conf**
+**/etc/samba/smb.conf**
+```
+[share]
+Comment = Pi shared folder
+Path = /home/pi
+Browseable = yes
+Writeable = Yes
+only guest = no
+create mask = 0777
+directory mask = 0777
+Public = yes
+Guest ok = yes
+```
+
+also set samba password
+```
+sudo smbpasswd -a pi
+```
+
+## Restart
+```
+sudo service smbd restart
+```
