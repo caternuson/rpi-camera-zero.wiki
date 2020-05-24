@@ -8,7 +8,7 @@ sudo apt-get install samba samba-common-bin
 ## Config
 **/etc/samba/smb.conf**
 ```
-[share]
+[share_name]
 Comment = Pi shared folder
 Path = /home/pi
 Browseable = yes
