@@ -8,12 +8,13 @@ Use this for auto-running a boot menu screen, etc.
 Description=Pi Camera Boot Menu
      
 [Service]
+WorkingDirectory=/home/pi/rpi-camera
 ExecStart=/home/pi/rpi-camera/boot_menu.py
 StandardOutput=null
      
 [Install]
 WantedBy=multi-user.target
-Alias=mouselogger.service
+Alias=picamera_bootmenu.service
 ```
 
 ## Enable
