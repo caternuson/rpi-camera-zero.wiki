@@ -28,8 +28,8 @@ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 
 network={
-    ssid="TestNet"
-    psk="verySecretPwassword"
+    ssid="MY_NETWORK_SSID"
+    psk="MY_NETWORK_PSK"
 }
 EOF
 
@@ -48,11 +48,11 @@ ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
 update_config=1
 
 network={
-    ssid="RPiNet"
+    ssid="picamera"
     mode=2
     key_mgmt=WPA-PSK
     proto=RSN WPA
-    psk="anotherPassword"
+    psk="PiCamera999"
     frequency=2412
 }
 EOF
