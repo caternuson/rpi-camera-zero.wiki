@@ -2,4 +2,4 @@
 
 ## Basic
 
-`ffmpeg -i file%04d.jpg -vcodec mpeg4 foo.mp4`
+`ffmpeg -i file%04d.jpg -vcodec libx264 foo.mp4`
