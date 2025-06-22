@@ -31,3 +31,9 @@ picam2.start()
 picam2.capture_file("demo.jpg")
 picam2.stop()
 ```
+
+## Set Image Size
+Basic example to capture an image to file.
+```python
+
+```
