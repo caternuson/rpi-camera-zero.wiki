@@ -53,4 +53,23 @@ picam2.configure(config)
 picam2.start()
 picam2.capture_file("demo.jpg")
 picam2.stop()
+```    
+
+## Manual and Set Image Size
+Basic example to capture an image to file.
+```python
+from picamera2 import Picamera2
+
+picam2 = Picamera2()
+
+config = picam2.create_still_configuration( {"size":(1920, 1080)} )
+picam2.configure(config)
+
+picam2.controls.AeEnable = False
+picam2.controls.AwbEnable = False
+picam2.controls.ExposureTime = 10000
+
+picam2.start()
+picam2.capture_file("demo.jpg")
+picam2.stop()
 ```
