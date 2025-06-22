@@ -29,3 +29,11 @@ sudo smbpasswd -a pi
 ```
 sudo service smbd restart
 ```
+
+## Connect from ubuntu
+Files -> + Other Locations
+```
+smb://raspberrypi.local/pihome
+```
+
+...then login via dialogs
