@@ -3,7 +3,7 @@
     * `rpicam-hello`
     * `rpicam-jpeg`
     * `rpicam-raw`
-    * `rpicam-still`
+    * `rpicam-still` ex: `rpicam-still --width=1920 --height=1080 --output test.jpg`
     * `rpicam-vid`
   * [Python usage](https://www.raspberrypi.com/documentation/computers/camera_software.html#picamera2)
 * [Picamera2](https://github.com/raspberrypi/picamera2)
