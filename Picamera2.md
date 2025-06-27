@@ -73,3 +73,44 @@ picam2.start()
 picam2.capture_file("demo.jpg")
 picam2.stop()
 ```
+
+## `start()` and `stop()`
+* `start(config=None, show_preview=False)`[link](https://github.com/raspberrypi/picamera2/blob/4276c22da27960f9034352e425bcc80efa9c6113/picamera2/picamera2.py#L1247)
+```
+        """
+        Start the camera system running.
+
+        Camera controls may be sent to the camera before it starts running.
+
+        The following parameters may be supplied:
+
+        config - if not None this is used to configure the camera. This is just a
+            convenience so that you don't have to call configure explicitly.
+
+        show_preview - whether to show a preview window. You can pass in the preview
+            type or True to attempt to autodetect. If left as False you'll get no
+            visible preview window but the "NULL preview" will still be run. The
+            value None would mean no event loop runs at all and you would have to
+            implement your own.
+        """
+```
+* `stop()` [link](https://github.com/raspberrypi/picamera2/blob/4276c22da27960f9034352e425bcc80efa9c6113/picamera2/picamera2.py#L1315)
+```
+        """Stop the camera."""
+```
+* Setting controls before the camera starts
+```python
+from picamera2 import Picamera2
+picam2 = Picamera2()
+picam2.configure(picam2.create_preview_configuration())
+picam2.set_controls({"ExposureTime": 10000, "AnalogueGain": 1.0})
+picam2.start()
+```
+* Setting controls after the camera has started
+```python
+from picamera2 import Picamera2
+picam2 = Picamera2()
+picam2.configure(picam2.create_preview_configuration())
+picam2.start()
+picam2.set_controls({"ExposureTime": 10000, "AnalogueGain": 1.0})
+```
