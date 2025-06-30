@@ -10,7 +10,7 @@ sudo apt-get install git
 ```
 ## Create venv
 ```
-python -m venv picamera
+python -m venv picamera --system-site-packages
 source picamera/bin/activate
 ```
 ## Install python libs
