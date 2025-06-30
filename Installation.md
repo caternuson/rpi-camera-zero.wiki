@@ -15,7 +15,7 @@ source picamera/bin/activate
 ```
 ## Install python libs
 ```
-pip install pillow
+pip install tornado pillow
 ```
 ## Clone repo
 ```
