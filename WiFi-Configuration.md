@@ -3,7 +3,23 @@
 * [Enable hotspot](https://www.raspberrypi.com/documentation/computers/configuration.html#enable-hotspot)
 
 
-
+# nmcli
+```
+Usage: nmcli [OPTIONS] OBJECT { COMMAND | help }
+OBJECT
+  g[eneral]       NetworkManager's general status and operations
+  n[etworking]    overall networking control
+  r[adio]         NetworkManager radio switches
+  c[onnection]    NetworkManager's connections
+  d[evice]        devices managed by NetworkManager
+  a[gent]         NetworkManager secret agent or polkit agent
+  m[onitor]       monitor NetworkManager changes
+```
+get sub-help:
+```
+nmcli g help
+```
+NOTE: can abbreviate each to a single letter 
 # Manually
 Can switch via command line:
 ### Wifi 
