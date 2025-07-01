@@ -21,8 +21,16 @@ get sub-help:
 nmcli g help
 ```
 NOTE: can abbreviate each to a single letter 
+
 # Manually
 Can switch via command line:
+### Via connection name
+use `nmcli con show` to get a list of connection names, then:
+```
+sudo nmcli con <name> up/down
+```
+to bring connection up or down.
+
 ### Wifi 
 ```
 sudo nmcli --ask dev wifi connect <ssid> hidden yes
