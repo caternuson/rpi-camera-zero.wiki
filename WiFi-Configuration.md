@@ -4,8 +4,8 @@
 
 
 # nmcli
-* [NetworkManager](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager) covers each OBJECT
-* [man page](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) 
+* [NetworkManager](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager)
+* [man page](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html) covers each OBJECT
 * [settings](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html)
 
 ```
