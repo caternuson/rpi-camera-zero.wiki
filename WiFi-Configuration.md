@@ -4,7 +4,10 @@
 
 
 # nmcli
-[man page](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html)
+* [NetworkManager](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager)
+* [man page](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nmcli.html)
+* [settings](https://networkmanager.pages.freedesktop.org/NetworkManager/NetworkManager/nm-settings-nmcli.html)
+
 ```
 Usage: nmcli [OPTIONS] OBJECT { COMMAND | help }
 OBJECT
