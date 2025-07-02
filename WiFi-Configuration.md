@@ -1,6 +1,8 @@
 * [RPI Networking Docs](https://www.raspberrypi.com/documentation/computers/configuration.html#networking)
 * access point == hotspot
 * [Enable hotspot](https://www.raspberrypi.com/documentation/computers/configuration.html#enable-hotspot)
+* `/etc/NetworkManager/system-connections/`
+* `/etc/NetworkManager/NetworkManager.conf`
 
 
 # nmcli
