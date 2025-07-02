@@ -32,7 +32,7 @@ Can switch via command line:
 ### Via connection name
 use `nmcli con show` to get a list of connection names, then:
 ```
-sudo nmcli con <name> up/down
+sudo nmcli c up/down <name>
 ```
 to bring connection up or down.
 
