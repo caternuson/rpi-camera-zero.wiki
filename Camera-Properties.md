@@ -58,3 +58,9 @@ ExposureValue       :-8.0,8.0,0.0
 Brightness          :-1.0,1.0,0.0
 AeConstraintMode    :0,3,0
 ```
+
+### Full Manual
+```
+AeEnable = False  # sets ExposureTimeMode and AnalogueGainMode to manual
+AwbEnable = False
+```
