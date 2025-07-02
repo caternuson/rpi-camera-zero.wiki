@@ -1,30 +1,27 @@
-Use this for auto-running a boot menu screen, etc.
-
-## Unit File
-
-**/lib/systemd/system/picamera_bootmenu.service**
+# Add new unit file
+**/etc/systemd/system/picam.service**
 ```
 [Unit]
-Description=Pi Camera Boot Menu
-     
+Description=Picam Server
+
 [Service]
-WorkingDirectory=/home/pi/rpi-camera
-ExecStart=/home/pi/rpi-camera/boot_menu.py
-StandardOutput=null
-     
+ExecStart=/home/pi/picam/bin/python3 /home/pi/rpi-camera-zero/picam.py
+
 [Install]
 WantedBy=multi-user.target
-Alias=picamera_bootmenu.service
 ```
 
-## Enable
-should then start after a reboot
+# Enable
 ```
-sudo systemctl enable picamera_bootmenu.service
+sudo systemctl enable picam
 ```
 
-## Test
-just start it manually
+# Start
 ```
-sudo systemctl start picamera_bootmenu.service
+sudo systemctl start picam
+```
+
+# Status
+```
+sudo systemctl status picam
 ```
