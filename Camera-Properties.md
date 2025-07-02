@@ -4,7 +4,13 @@ from picamera2 import Picamera2
 picam2 = Picamera2()
 picam2.configure("still")
 
-info = picam2.camera_controls
+print("-"*20)
+info = picam2.camera_properties
+for k,v in info.items():
+    print(k, v)
+
+print("-"*20)
+info = picam2.camera_controls 
 for k, v in info.items():
     a, b, c = v
     print(f'{k:20}:{a},{b},{c}')
@@ -12,6 +18,18 @@ for k, v in info.items():
 
 # Camera A+
 ```
+--------------------
+Model ov5647
+UnitCellSize (1400, 1400)
+Location 2
+Rotation 0
+PixelArraySize (2592, 1944)
+ColorFilterArrangement 2
+PixelArrayActiveAreas [(16, 6, 2592, 1944)]
+ScalerCropMaximum (0, 0, 2592, 1944)
+SystemDevices (20749, 20737, 20738, 20739)
+SensorSensitivity 1.0
+--------------------
 AnalogueGainMode    :0,1,0
 HdrMode             :0,4,0
 AwbEnable           :False,True,None
