@@ -16,7 +16,7 @@ for k, v in info.items():
     print(f'{k:20}:{a},{b},{c}')
 ```
 
-# Camera A+
+# Camera Module 1
 ```
 --------------------
 Model ov5647
