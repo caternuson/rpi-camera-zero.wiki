@@ -1,6 +1,3 @@
-> [!NOTE]  
-> Highlights information that users should take into account, even when skimming.
-
 # Metadata
 ```
 SensorTimestamp:775637527000
