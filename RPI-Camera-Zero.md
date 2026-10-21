@@ -1,1 +1,0 @@
-* [WiFi Configuration](https://github.com/caternuson/rpi-camera-zero/wiki/WiFi-Configuration)
